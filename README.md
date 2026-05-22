@@ -1,93 +1,71 @@
-# Welcome to your Expo app 👋
+# Gerenciador de Estacionamento
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Frontend em Expo/React Native para administrar proprietarios e veiculos usando a API local do projeto.
 
-## Get started
+## Estrutura atual
 
-1. Install dependencies
+- `src/app` - rotas e telas ativas da aplicação.
+- `src/lib/parking-api.ts` - camada HTTP que consome a API local.
+- `src/contexts/ParkingContext.tsx` - estado global de proprietarios e veiculos.
+- `src/components/` - cards e inputs reutilizaveis.
 
-   ```bash
-   npm install
-   ```
+## Campos reais do banco
 
-2. Start the app
+Proprietario:
+- `nome`
+- `cpf`
 
-   ```bash
-   npx expo start
-   ```
+Veiculo:
+- `placa`
+- `ano`
+- `mensalidade`
+- `fk_proprietario`
 
-In the output, you'll find options to open the app in a
+## Configuracao
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Verifique o arquivo [.env](.env) na raiz do projeto.
+2. Ajuste `API_BASE_URL` para a URL da sua API local.
+3. Em Android Emulator, use `http://10.0.2.2:3000` se o backend estiver rodando na maquina host.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Arquivos de exemplo:
+- [.env.example](.env.example)
 
-## Get a fresh project
+## Scripts npm
 
-When you're ready, run:
+- `npm run start:env` - inicia o Expo carregando o `.env`.
+- `npm run web:env` - inicia a versao web com o `.env`.
+- `npm run android:env` - inicia o Android com o `.env`.
+- `npm run ios:env` - inicia o iOS com o `.env`.
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-
-## Local API / Configuração
-
-Adicione variáveis de ambiente para apontar a aplicação para sua API local. Um arquivo `.env` já foi criado na raiz do projeto com valores de exemplo.
-
-- Arquivo: [.env](.env)
-
-Variáveis importantes:
-
-- `API_BASE_URL` - URL base da API (ex.: `http://localhost:3000`).
-- `EXPO_PUBLIC_API_BASE_URL` - alternativa para Expo se você precisar expor a variável para o bundle.
-
-Dicas rápidas:
-
-- Se estiver rodando o backend e o frontend na mesma máquina, mantenha `API_BASE_URL=http://localhost:3000`.
-- Em emulador Android (AVD) use `http://10.0.2.2:3000`.
-- Em dispositivo físico, use o IP da sua máquina na rede local (ex.: `http://192.168.0.42:3000`).
-
-Como carregar as variáveis na execução local:
-
-1. Exportar no shell (Linux/macOS):
+## Instalação
 
 ```bash
-export API_BASE_URL=http://localhost:3000
-expo start
+npm install
 ```
 
-2. Ou usar `env-cmd` para carregar o `.env` automaticamente:
+## Execução
 
 ```bash
-npm install -D env-cmd
-npx env-cmd -f .env expo start
+npm run start:env
 ```
 
-Verifique também o arquivo `src/lib/parking-api.ts` — ele usa `API_BASE_URL`/`EXPO_PUBLIC_API_BASE_URL` para construir as URLs das requisições e mapeia os campos do backend (`cpf`, `fk_proprietario`, etc.) para os tipos do frontend.
+## Rotas do backend esperadas
 
-Se quiser, eu adiciono um script `npm` para rodar o `expo start` carregando o `.env` automaticamente e um `.env.example` para não versionar segredos.
+O frontend espera estas rotas:
+
+- `GET /proprietario`
+- `POST /proprietario`
+- `GET /proprietario/:id`
+- `PUT /proprietario/:id`
+- `DELETE /proprietario/:id`
+- `GET /veiculo`
+- `POST /veiculo`
+- `GET /veiculo/:id`
+- `PUT /veiculo/:id`
+- `DELETE /veiculo/:id`
+
+## Observacoes
+
+- O app ativo fica em `src/app`.
+- O material antigo de produtos foi removido.
+- As telas de cadastro e edicao usam apenas os campos reais do banco.
