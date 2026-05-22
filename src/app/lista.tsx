@@ -1,8 +1,9 @@
 import { useRouter } from "expo-router";
-import { Alert, FlatList, Platform, StyleSheet, Text, View } from "react-native";
+import { Alert, FlatList, Platform, Text, View } from "react-native";
 
 import { CustomButton } from "../components/CustomButton";
 import { ParkingOwnerCard } from "../components/ParkingOwnerCard";
+import { listaStyles as styles } from "../constants/styles";
 import { useParkingContext } from "../contexts/ParkingContext";
 
 export default function ListaScreen() {
@@ -67,55 +68,3 @@ export default function ListaScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingTop: 20,
-  },
-  header: {
-    marginBottom: 18,
-  },
-  headerButtons: {
-    marginTop: 10,
-  },
-  tag: {
-    color: "#1D4ED8",
-    fontSize: 13,
-    fontWeight: "800",
-    letterSpacing: 1,
-    textTransform: "uppercase",
-  },
-  title: {
-    color: "#0F172A",
-    fontSize: 26,
-    fontWeight: "900",
-    marginTop: 8,
-  },
-  subtitle: {
-    color: "#475569",
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 8,
-  },
-  listContent: {
-    paddingBottom: 24,
-  },
-  emptyContainer: {
-    alignItems: "center",
-    flexGrow: 1,
-    justifyContent: "center",
-    paddingBottom: 60,
-  },
-  loadingBox: {
-    alignItems: "center",
-    flex: 1,
-    justifyContent: "center",
-  },
-  emptyText: {
-    color: "#64748B",
-    fontSize: 16,
-    textAlign: "center",
-  },
-});

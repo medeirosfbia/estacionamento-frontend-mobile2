@@ -1,9 +1,10 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, ScrollView, Text, View } from "react-native";
 
 import { CustomButton } from "../components/CustomButton";
 import { CustomInput } from "../components/CustomInput";
+import { cadastroStyles as styles } from "../constants/styles";
 import { useParkingContext } from "../contexts/ParkingContext";
 
 export default function CadastroScreen() {
@@ -172,62 +173,3 @@ export default function CadastroScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    padding: 24,
-    paddingBottom: 32,
-  },
-  header: {
-    marginBottom: 22,
-  },
-  tag: {
-    color: "#1D4ED8",
-    fontSize: 13,
-    fontWeight: "800",
-    letterSpacing: 1,
-    textTransform: "uppercase",
-  },
-  title: {
-    color: "#0F172A",
-    fontSize: 28,
-    fontWeight: "900",
-    marginTop: 8,
-  },
-  subtitle: {
-    color: "#475569",
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 10,
-  },
-  card: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#E2E8F0",
-    borderRadius: 22,
-    borderWidth: 1,
-    elevation: 3,
-    padding: 20,
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.08,
-    shadowRadius: 18,
-  },
-  sectionTitle: {
-    color: "#0F172A",
-    fontSize: 16,
-    fontWeight: "800",
-    marginTop: 16,
-  },
-  sectionSubtitle: {
-    color: "#64748B",
-    fontSize: 13,
-    lineHeight: 18,
-    marginTop: 4,
-  },
-  errorText: {
-    color: "#B91C1C",
-    fontSize: 13,
-    fontWeight: "600",
-    marginTop: 6,
-    marginLeft: 4,
-  },
-});

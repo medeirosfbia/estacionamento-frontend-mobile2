@@ -1,5 +1,6 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
+import { parkingVehicleCardStyles as styles } from "../constants/styles";
 import { ParkingVehicle } from "../types/Parking";
 
 type ParkingVehicleCardProps = {
@@ -34,60 +35,3 @@ export function ParkingVehicleCard({ vehicle, onEdit, onDelete }: ParkingVehicle
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: "#F8FAFC",
-    borderRadius: 16,
-    marginTop: 12,
-    padding: 14,
-  },
-  topRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-  },
-  plate: {
-    color: "#0F172A",
-    fontSize: 15,
-    fontWeight: "800",
-  },
-  model: {
-    color: "#475569",
-    fontSize: 14,
-    marginTop: 4,
-  },
-  year: {
-    color: "#1D4ED8",
-    fontSize: 14,
-    fontWeight: "800",
-  },
-  color: {
-    color: "#475569",
-    fontSize: 13,
-    marginTop: 6,
-  },
-  actionsRow: {
-    flexDirection: "row",
-    marginTop: 12,
-  },
-  actionButton: {
-    alignItems: "center",
-    borderRadius: 12,
-    flex: 1,
-    justifyContent: "center",
-    paddingVertical: 10,
-  },
-  editButton: {
-    backgroundColor: "#334155",
-    marginRight: 10,
-  },
-  deleteButton: {
-    backgroundColor: "#DC2626",
-  },
-  actionText: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "700",
-  },
-});

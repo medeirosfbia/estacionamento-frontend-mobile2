@@ -1,9 +1,10 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { Alert, Text, View } from "react-native";
 
 import { CustomButton } from "../components/CustomButton";
 import { CustomInput } from "../components/CustomInput";
+import { loginStyles as styles } from "../constants/styles";
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -80,52 +81,3 @@ export default function LoginScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    padding: 24,
-  },
-  header: {
-    marginBottom: 22,
-  },
-  tag: {
-    color: "#1D4ED8",
-    fontSize: 13,
-    fontWeight: "800",
-    letterSpacing: 1,
-    textTransform: "uppercase",
-  },
-  title: {
-    color: "#0F172A",
-    fontSize: 30,
-    fontWeight: "900",
-    marginTop: 8,
-  },
-  subtitle: {
-    color: "#475569",
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 10,
-  },
-  card: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#E2E8F0",
-    borderRadius: 22,
-    borderWidth: 1,
-    elevation: 3,
-    padding: 20,
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.08,
-    shadowRadius: 18,
-  },
-  errorText: {
-    color: "#B91C1C",
-    fontSize: 13,
-    fontWeight: "600",
-    marginTop: 6,
-    marginLeft: 4,
-  },
-});
