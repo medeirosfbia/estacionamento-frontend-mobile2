@@ -54,3 +54,40 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Local API / Configuração
+
+Adicione variáveis de ambiente para apontar a aplicação para sua API local. Um arquivo `.env` já foi criado na raiz do projeto com valores de exemplo.
+
+- Arquivo: [.env](.env)
+
+Variáveis importantes:
+
+- `API_BASE_URL` - URL base da API (ex.: `http://localhost:3000`).
+- `EXPO_PUBLIC_API_BASE_URL` - alternativa para Expo se você precisar expor a variável para o bundle.
+
+Dicas rápidas:
+
+- Se estiver rodando o backend e o frontend na mesma máquina, mantenha `API_BASE_URL=http://localhost:3000`.
+- Em emulador Android (AVD) use `http://10.0.2.2:3000`.
+- Em dispositivo físico, use o IP da sua máquina na rede local (ex.: `http://192.168.0.42:3000`).
+
+Como carregar as variáveis na execução local:
+
+1. Exportar no shell (Linux/macOS):
+
+```bash
+export API_BASE_URL=http://localhost:3000
+expo start
+```
+
+2. Ou usar `env-cmd` para carregar o `.env` automaticamente:
+
+```bash
+npm install -D env-cmd
+npx env-cmd -f .env expo start
+```
+
+Verifique também o arquivo `src/lib/parking-api.ts` — ele usa `API_BASE_URL`/`EXPO_PUBLIC_API_BASE_URL` para construir as URLs das requisições e mapeia os campos do backend (`cpf`, `fk_proprietario`, etc.) para os tipos do frontend.
+
+Se quiser, eu adiciono um script `npm` para rodar o `expo start` carregando o `.env` automaticamente e um `.env.example` para não versionar segredos.
