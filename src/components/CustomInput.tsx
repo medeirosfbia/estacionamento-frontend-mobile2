@@ -1,4 +1,3 @@
-import React from "react";
 import { StyleSheet, TextInput, TextInputProps, View } from "react-native";
 
 type CustomInputProps = {
@@ -9,6 +8,7 @@ type CustomInputProps = {
   keyboardType?: TextInputProps["keyboardType"];
   multiline?: boolean;
   numberOfLines?: number;
+  autoCapitalize?: TextInputProps["autoCapitalize"];
 };
 
 export function CustomInput({
@@ -19,6 +19,7 @@ export function CustomInput({
   keyboardType = "default",
   multiline = false,
   numberOfLines = 1,
+  autoCapitalize = "sentences",
 }: CustomInputProps) {
   return (
     <View style={styles.container}>
@@ -32,6 +33,7 @@ export function CustomInput({
         keyboardType={keyboardType}
         multiline={multiline}
         numberOfLines={numberOfLines}
+        autoCapitalize={autoCapitalize}
       />
     </View>
   );

@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-export const loginStyles = StyleSheet.create({
+export const authStyles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
@@ -46,6 +46,18 @@ export const loginStyles = StyleSheet.create({
     fontWeight: "600",
     marginTop: 6,
     marginLeft: 4,
+  },
+  footer: {
+    marginTop: 16,
+    alignItems: "center",
+  },
+  footerText: {
+    color: "#475569",
+    fontSize: 14,
+  },
+  footerLink: {
+    color: "#1D4ED8",
+    fontWeight: "800",
   },
 });
 

@@ -3,10 +3,12 @@ import { Text, View } from "react-native";
 
 import { CustomButton } from "../components/CustomButton";
 import { menuStyles as styles } from "../constants/styles";
+import { useAuth } from "../contexts/AuthContext";
 import { useParkingContext } from "../contexts/ParkingContext";
 
 export default function MenuScreen() {
   const router = useRouter();
+  const { signOut } = useAuth();
   const { owners } = useParkingContext();
 
   const totalVehicles = owners.reduce((total, owner) => total + owner.veiculos.length, 0);
@@ -40,6 +42,13 @@ export default function MenuScreen() {
       <View style={styles.card}>
         <CustomButton title="Cadastrar proprietario" onPress={() => router.push("/cadastro")} />
         <CustomButton title="Gerenciar proprietarios" onPress={() => router.push("/lista")} />
+        <CustomButton
+          title="Sair"
+          onPress={async () => {
+            await signOut();
+            router.replace("/login");
+          }}
+        />
       </View>
     </View>
   );

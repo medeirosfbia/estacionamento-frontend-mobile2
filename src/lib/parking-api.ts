@@ -1,7 +1,18 @@
 import { ParkingOwner, ParkingOwnerInput, ParkingVehicleInput } from "../types/Parking";
+import { AuthLoginInput, AuthRegisterInput, AuthSession, AuthUser } from "../types/Usuario";
 
 const API_BASE =
   (process.env.API_BASE_URL as string) || (process.env.EXPO_PUBLIC_API_BASE_URL as string) || "http://localhost:3000";
+
+class ApiError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
 
 async function fetchJson(path: string, options?: RequestInit) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -11,10 +22,40 @@ async function fetchJson(path: string, options?: RequestInit) {
 
   if (!res.ok) {
     const text = await res.text();
-    throw new Error(`API error ${res.status}: ${text}`);
+    let message = text;
+
+    try {
+      const payload = JSON.parse(text);
+
+      if (payload?.message) {
+        message = String(payload.message);
+      }
+    } catch {
+      // Keep the raw response body when it is not JSON.
+    }
+
+    throw new ApiError(res.status, message || `API error ${res.status}`);
   }
 
   return res.json();
+}
+
+async function fetchJsonWithFallback(paths: string[], path: string, options?: RequestInit) {
+  let lastError: Error | undefined;
+
+  for (const basePath of paths) {
+    try {
+      return await fetchJson(`${basePath}${path}`, options);
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+
+      if (!(error instanceof ApiError) || error.status !== 404) {
+        throw error;
+      }
+    }
+  }
+
+  throw lastError ?? new Error("API error 404");
 }
 
 function mapOwner(raw: any, vehicles: any[]): ParkingOwner {
@@ -96,4 +137,39 @@ export async function updateVehicle(ownerId: string, vehicleId: string, vehicle:
 export async function deleteVehicle(ownerId: string, vehicleId: string): Promise<ParkingOwner | undefined> {
   await fetchJson(`/veiculo/${vehicleId}`, { method: "DELETE" });
   return getOwnerById(ownerId);
+}
+
+function normalizeAuthUser(response: any): AuthUser | undefined {
+  return response?.usuario ?? response?.user ?? response ?? undefined;
+}
+
+function normalizeAuthToken(response: any): string | undefined {
+  return response?.token ?? response?.accessToken ?? response?.usuario?.token ?? response?.user?.token;
+}
+
+export async function loginUser(credentials: AuthLoginInput): Promise<AuthSession> {
+  const response = await fetchJsonWithFallback(["/usuario", "/usuarios"], "/login", {
+    method: "POST",
+    body: JSON.stringify(credentials),
+  });
+
+  const token = normalizeAuthToken(response);
+
+  if (!token) {
+    throw new Error("A API de login precisa retornar um token.");
+  }
+
+  return {
+    token,
+    user: normalizeAuthUser(response),
+  };
+}
+
+export async function registerUser(user: AuthRegisterInput): Promise<AuthUser> {
+  const response = await fetchJsonWithFallback(["/usuario", "/usuarios"], "/register", {
+    method: "POST",
+    body: JSON.stringify(user),
+  });
+
+  return response.usuario ?? response;
 }

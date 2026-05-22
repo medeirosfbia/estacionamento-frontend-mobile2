@@ -63,6 +63,14 @@ O frontend espera estas rotas:
 - `GET /veiculo/:id`
 - `PUT /veiculo/:id`
 - `DELETE /veiculo/:id`
+- `POST /usuario/register` ou `POST /usuarios/register`
+- `POST /usuario/login` ou `POST /usuarios/login`
+
+## Autenticacao
+
+- As telas publicas sao apenas `login` e `registro`.
+- As telas `menu`, `cadastro`, `lista` e `editar/[id]` exigem uma sessao com `token`.
+- O endpoint de login precisa retornar um `token` no corpo da resposta para liberar o acesso.
 
 ## Observacoes
 
